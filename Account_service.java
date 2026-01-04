@@ -1,5 +1,6 @@
 package com.java.project.jan4;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Account_service  extends Account_info {
@@ -38,7 +39,11 @@ public class Account_service  extends Account_info {
 			System.out.println("Insufficient Balance...!");
 		}
 		}else {
-			System.out.println("Invalid pin");
+			try {
+			throw new InvalidPinException("Invalid pin");
+			} catch (Exception e) {
+				System.out.println("Enter the numbers"+e);
+			}
 			
 		}
 		
@@ -58,8 +63,10 @@ public class Account_service  extends Account_info {
 	
 	//Select of features
 	public void choice1() {
-		int  choice ;
+
+	int  choice ;
 		
+			
 		do {
 		System.out.println("\n\nOption :-");
 		
@@ -69,7 +76,19 @@ public class Account_service  extends Account_info {
 		System.out.println("4. New pin");
 		System.out.println("5. Exit \n");
 		
-		 choice = sc.nextInt();
+		while(true) {
+			try {
+				System.out.println("choice is :- ");
+				 choice = sc.nextInt();
+				 break;
+			}
+			 catch(InputMismatchException a) {
+				 System.out.println("Enter Integer only...!");
+				 sc.next();
+			 }
+		}
+
+		
 		
 		switch(choice) {
 		
@@ -106,11 +125,13 @@ public class Account_service  extends Account_info {
 			break;
 			
 		case 5:
-			System.out.println("Thanks for using app....! ");
+			System.out.println("\n \t\t\t\tThanks for using app....! ");
 			
 		
 		}
 		}while(choice != 5);
+		
+		
 	
 	}
 	
